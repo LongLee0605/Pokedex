@@ -1,0 +1,27 @@
+export const TYPE_COLORS: Record<string, string> = {
+  normal: "#A8A878",
+  fire: "#F08030",
+  water: "#6890F0",
+  electric: "#F8D030",
+  grass: "#78C850",
+  ice: "#98D8D8",
+  fighting: "#C03028",
+  poison: "#A040A0",
+  ground: "#E0C068",
+  flying: "#A890F0",
+  psychic: "#F85888",
+  bug: "#A8B820",
+  rock: "#B8A038",
+  ghost: "#705898",
+  dragon: "#7038F8",
+  dark: "#705848",
+  steel: "#B8B8D0",
+  fairy: "#EE99AC",
+};
+
+export function typeChipClasses(typeName: string) {
+  const hex = TYPE_COLORS[typeName] ?? "#888888";
+  return {
+    style: { backgroundColor: `${hex}33`, borderColor: `${hex}88`, color: "#f4f4f5" },
+  } as const;
+}
