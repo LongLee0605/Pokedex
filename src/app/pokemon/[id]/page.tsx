@@ -1,14 +1,29 @@
 import { notFound } from "next/navigation";
 import { PokemonDetailView } from "@/components/organisms/pokemon-detail/PokemonDetailView";
 import {
+  type ChainLink,
   PokeApiError,
   fetchEvolutionChainByUrl,
   fetchPokemonByIdOrName,
+  fetchPokemonEncounters,
   fetchPokemonSpecies,
   fetchType,
 } from "@/lib/pokeapi";
 
 type PageProps = { params: Promise<{ id: string }> };
+
+function collectEvolutionPokemonIds(link: ChainLink): number[] {
+  const ids: number[] = [];
+  const stack: ChainLink[] = [link];
+  while (stack.length > 0) {
+    const current = stack.pop();
+    if (!current) continue;
+    const match = /\/pokemon-species\/(\d+)\/?$/.exec(current.species.url);
+    if (match) ids.push(Number(match[1]));
+    if (current.evolves_to.length > 0) stack.push(...current.evolves_to);
+  }
+  return [...new Set(ids)];
+}
 
 export async function generateMetadata({ params }: PageProps) {
   const { id } = await params;
@@ -40,6 +55,11 @@ export default async function PokemonPage({ params }: PageProps) {
   const typeDetails = await Promise.all(
     pokemon.types.map((t) => fetchType(t.type.name)),
   );
+  const encounters = await fetchPokemonEncounters(pokemon.id);
+  const evolutionIds = collectEvolutionPokemonIds(evolution.chain);
+  const evolutionPokemon = await Promise.all(
+    evolutionIds.map((evoId) => fetchPokemonByIdOrName(evoId)),
+  );
 
   return (
     <PokemonDetailView
@@ -47,6 +67,8 @@ export default async function PokemonPage({ params }: PageProps) {
       species={species}
       evolution={evolution}
       typeDetails={typeDetails}
+      encounters={encounters}
+      evolutionPokemon={evolutionPokemon}
     />
   );
 }

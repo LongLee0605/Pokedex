@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function extractPokemonIdFromUrl(url: string): number | null {
-  const match = /\/pokemon\/(\d+)\/?$/.exec(url);
+  const match = /\/(?:pokemon|pokemon-species)\/(\d+)\/?$/.exec(url);
   return match ? Number(match[1]) : null;
 }
 

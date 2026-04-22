@@ -23,3 +23,49 @@ body {
 ::selection {
   @apply bg-emerald-500/40 text-white;
 }
+
+/* Unified dark scrollbar styling for all in-page scroll areas */
+.app-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(113 113 122 / 0.9) rgb(24 24 27 / 0.55);
+}
+
+.app-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.app-scroll::-webkit-scrollbar-track {
+  background: rgb(24 24 27 / 0.55);
+  border-radius: 999px;
+}
+
+.app-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgb(113 113 122 / 0.95),
+    rgb(82 82 91 / 0.95)
+  );
+  border-radius: 999px;
+  border: 2px solid rgb(24 24 27 / 0.55);
+}
+
+.app-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgb(161 161 170 / 0.95),
+    rgb(113 113 122 / 0.95)
+  );
+}
+
+.ui-panel {
+  @apply rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] shadow-[0_12px_30px_rgba(0,0,0,0.25)];
+}
+
+.ui-panel-soft {
+  @apply rounded-2xl border border-white/10 bg-black/20;
+}
+
+.ui-section-title {
+  @apply text-xl font-semibold tracking-tight text-zinc-100;
+}

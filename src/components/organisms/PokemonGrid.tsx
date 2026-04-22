@@ -56,10 +56,10 @@ export function PokemonGrid() {
         </p>
       ) : (
         <>
-          <p className="text-sm text-zinc-500">
+          <p className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-zinc-400">
             Showing{" "}
-            <span className="font-medium text-zinc-300">{visible.length}</span>{" "}
-            of <span className="font-medium text-zinc-300">{total}</span>
+            <span className="font-semibold text-zinc-200">{visible.length}</span>{" "}
+            of <span className="font-semibold text-zinc-200">{total}</span>
           </p>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4">
             {visible.map((p) => (
@@ -72,7 +72,7 @@ export function PokemonGrid() {
             <div className="flex justify-center pt-2">
               <Button
                 type="button"
-                variant="outline"
+                variant="primary"
                 onClick={() => dispatch(loadMoreVisible())}
               >
                 Load more

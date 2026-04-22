@@ -79,30 +79,113 @@ export type PokemonMove = {
 };
 
 export type PokemonDetail = {
-  id: number;
-  name: string;
-  height: number;
-  weight: number;
-  base_experience: number;
   abilities: PokemonAbilitySlot[];
+  base_experience: number;
+  cries?: {
+    latest: string;
+    legacy: string;
+  };
+  forms: NamedApiResource[];
+  game_indices: {
+    game_index: number;
+    version: NamedApiResource;
+  }[];
+  height: number;
+  held_items: {
+    item: NamedApiResource;
+    version_details: {
+      rarity: number;
+      version: NamedApiResource;
+    }[];
+  }[];
+  id: number;
+  is_default: boolean;
+  location_area_encounters: string;
+  moves: PokemonMove[];
+  name: string;
+  order: number;
+  past_abilities?: {
+    abilities: PokemonAbilitySlot[];
+    generation: NamedApiResource;
+  }[];
+  past_types?: {
+    generation: NamedApiResource;
+    types: PokemonTypeSlot[];
+  }[];
+  species: NamedApiResource;
   stats: PokemonStat[];
   types: PokemonTypeSlot[];
-  moves: PokemonMove[];
-  species: NamedApiResource;
+  weight: number;
   sprites: {
+    back_default?: string | null;
+    back_shiny?: string | null;
     other?: {
-      "official-artwork"?: { front_default: string | null };
-      home?: { front_default: string | null };
+      "official-artwork"?: {
+        front_default: string | null;
+        front_shiny?: string | null;
+      };
+      home?: {
+        front_default: string | null;
+        front_shiny?: string | null;
+      };
     };
     front_default: string | null;
     front_shiny: string | null;
   };
 };
 
+export function getPokemonDisplayArtwork(
+  pokemon: PokemonDetail,
+  shinyMode: boolean,
+): string | null {
+  if (shinyMode) {
+    return (
+      pokemon.sprites.other?.["official-artwork"]?.front_shiny ??
+      pokemon.sprites.other?.home?.front_shiny ??
+      pokemon.sprites.front_shiny ??
+      pokemon.sprites.other?.["official-artwork"]?.front_default ??
+      pokemon.sprites.other?.home?.front_default ??
+      pokemon.sprites.front_default ??
+      null
+    );
+  }
+
+  return (
+    pokemon.sprites.other?.["official-artwork"]?.front_default ??
+    pokemon.sprites.other?.home?.front_default ??
+    pokemon.sprites.front_default ??
+    pokemon.sprites.other?.["official-artwork"]?.front_shiny ??
+    pokemon.sprites.other?.home?.front_shiny ??
+    pokemon.sprites.front_shiny ??
+    null
+  );
+}
+
 export async function fetchPokemonByIdOrName(
   idOrName: string | number,
 ): Promise<PokemonDetail> {
   return pokeFetchCached(`/pokemon/${idOrName}`);
+}
+
+export type PokemonEncounter = {
+  location_area: NamedApiResource;
+  version_details: {
+    max_chance: number;
+    encounter_details: {
+      chance: number;
+      condition_values: NamedApiResource[];
+      max_level: number;
+      method: NamedApiResource;
+      min_level: number;
+    }[];
+    version: NamedApiResource;
+  }[];
+};
+
+export async function fetchPokemonEncounters(
+  id: number,
+): Promise<PokemonEncounter[]> {
+  return pokeFetchCached(`/pokemon/${id}/encounters`);
 }
 
 export type FlavorText = {
@@ -117,17 +200,48 @@ export type Genus = {
 };
 
 export type PokemonSpecies = {
+  base_happiness: number;
+  capture_rate: number;
   id: number;
-  name: string;
-  flavor_text_entries: FlavorText[];
-  genera: Genus[];
-  evolution_chain: { url: string };
   color: NamedApiResource;
+  evolution_chain: { url: string };
+  evolves_from_species: NamedApiResource | null;
+  flavor_text_entries: FlavorText[];
+  form_descriptions: {
+    description: string;
+    language: NamedApiResource;
+  }[];
+  forms_switchable: boolean;
+  gender_rate: number;
+  genera: Genus[];
+  generation: NamedApiResource;
+  growth_rate: NamedApiResource;
   habitat: NamedApiResource | null;
+  has_gender_differences: boolean;
+  hatch_counter: number;
   is_legendary: boolean;
   is_mythical: boolean;
-  shape: NamedApiResource;
+  name: string;
+  names: {
+    language: NamedApiResource;
+    name: string;
+  }[];
+  order: number;
+  pal_park_encounters: {
+    area: NamedApiResource;
+    base_score: number;
+    rate: number;
+  }[];
+  pokedex_numbers: {
+    entry_number: number;
+    pokedex: NamedApiResource;
+  }[];
   egg_groups: NamedApiResource[];
+  shape: NamedApiResource | null;
+  varieties: {
+    is_default: boolean;
+    pokemon: NamedApiResource;
+  }[];
 };
 
 export async function fetchPokemonSpecies(
